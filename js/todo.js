@@ -7,8 +7,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const todoForm = document.getElementById("todo-form");
   const todoInput = document.getElementById("todo-input");
   const todoList = document.getElementById("todo-list");
+  const todoCount = document.getElementById("todo-count");
+  const filterButtons = document.querySelectorAll(".todo-filter-btn");
 
   let tasks = [];
+  let currentFilter = "all";
 
   // Toggles completed state for a task
   function toggleTask(id) {
@@ -24,11 +27,38 @@ document.addEventListener("DOMContentLoaded", () => {
     renderTasks();
   }
 
-  // Renders all tasks into the list
+  // Updates remaining task counter
+  function updateCount() {
+    const remaining = tasks.filter((task) => !task.completed).length;
+    todoCount.textContent = remaining === 1 ? "1 taak over" : `${remaining} taken over`;
+  }
+
+  // Returns tasks matching the active filter
+  function getFilteredTasks() {
+    if (currentFilter === "active") {
+      return tasks.filter((task) => !task.completed);
+    }
+    if (currentFilter === "completed") {
+      return tasks.filter((task) => task.completed);
+    }
+    return tasks;
+  }
+
+  // Renders filtered tasks into the list
   function renderTasks() {
     todoList.innerHTML = "";
+    updateCount();
 
-    tasks.forEach((task) => {
+    const visibleTasks = getFilteredTasks();
+    if (visibleTasks.length === 0) {
+      const empty = document.createElement("li");
+      empty.className = "todo-empty";
+      empty.textContent = "Geen taken in deze weergave.";
+      todoList.appendChild(empty);
+      return;
+    }
+
+    visibleTasks.forEach((task) => {
       const li = document.createElement("li");
       li.className = "todo-item";
 
@@ -79,6 +109,16 @@ document.addEventListener("DOMContentLoaded", () => {
     addTask(todoInput.value);
     todoInput.value = "";
     todoInput.focus();
+  });
+
+  // Handle filter button clicks
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.getAttribute("data-todo-filter");
+      renderTasks();
+    });
   });
 
   renderTasks();

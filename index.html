@@ -93,6 +93,15 @@
           <button type="submit" class="btn btn-primary">Toevoegen</button>
         </form>
 
+        <div class="todo-toolbar">
+          <div class="todo-filters">
+            <button type="button" class="todo-filter-btn active" data-todo-filter="all">Alle</button>
+            <button type="button" class="todo-filter-btn" data-todo-filter="active">Actief</button>
+            <button type="button" class="todo-filter-btn" data-todo-filter="completed">Voltooid</button>
+          </div>
+          <span id="todo-count" class="todo-count">0 taken over</span>
+        </div>
+
         <ul id="todo-list" class="todo-list"></ul>
       </div>
     </section>
