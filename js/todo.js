@@ -8,7 +8,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const todoInput = document.getElementById("todo-input");
   const todoList = document.getElementById("todo-list");
 
-  const tasks = [];
+  let tasks = [];
+
+  // Toggles completed state for a task
+  function toggleTask(id) {
+    tasks = tasks.map((task) =>
+      task.id === id ? { ...task, completed: !task.completed } : task
+    );
+    renderTasks();
+  }
+
+  // Removes a task by id
+  function deleteTask(id) {
+    tasks = tasks.filter((task) => task.id !== id);
+    renderTasks();
+  }
 
   // Renders all tasks into the list
   function renderTasks() {
@@ -17,7 +31,30 @@ document.addEventListener("DOMContentLoaded", () => {
     tasks.forEach((task) => {
       const li = document.createElement("li");
       li.className = "todo-item";
-      li.textContent = task.text;
+
+      const left = document.createElement("label");
+      left.className = "todo-left";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = task.completed;
+      checkbox.addEventListener("change", () => toggleTask(task.id));
+
+      const span = document.createElement("span");
+      span.className = task.completed ? "todo-text completed" : "todo-text";
+      span.textContent = task.text;
+
+      left.appendChild(checkbox);
+      left.appendChild(span);
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "todo-delete-btn";
+      deleteBtn.textContent = "Verwijder";
+      deleteBtn.addEventListener("click", () => deleteTask(task.id));
+
+      li.appendChild(left);
+      li.appendChild(deleteBtn);
       todoList.appendChild(li);
     });
   }
