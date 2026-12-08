@@ -112,3 +112,14 @@
   font-size: 0.9rem;
   padding: 1rem 0;
 }
+
+@media (max-width: 768px) {
+  .todo-form {
+    flex-direction: column;
+  }
+
+  .todo-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

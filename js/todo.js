@@ -10,20 +10,38 @@ document.addEventListener("DOMContentLoaded", () => {
   const todoCount = document.getElementById("todo-count");
   const filterButtons = document.querySelectorAll(".todo-filter-btn");
 
-  let tasks = [];
+  const STORAGE_KEY = "studentbuddy_tasks";
+  let tasks = loadTasks();
   let currentFilter = "all";
+
+  // Loads saved tasks from localStorage
+  function loadTasks() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  // Saves current tasks to localStorage
+  function saveTasks() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  }
 
   // Toggles completed state for a task
   function toggleTask(id) {
     tasks = tasks.map((task) =>
       task.id === id ? { ...task, completed: !task.completed } : task
     );
+    saveTasks();
     renderTasks();
   }
 
   // Removes a task by id
   function deleteTask(id) {
     tasks = tasks.filter((task) => task.id !== id);
+    saveTasks();
     renderTasks();
   }
 
@@ -100,6 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
       completed: false
     });
 
+    saveTasks();
     renderTasks();
   }
 
