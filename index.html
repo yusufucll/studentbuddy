@@ -9,6 +9,7 @@
   <!-- Main Stylesheets -->
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/relaxation.css">
+  <link rel="stylesheet" href="css/todo.css">
 </head>
 <body>
 
@@ -27,8 +28,13 @@
             </a>
           </li>
           <li>
+            <a href="#todo" class="nav-link" data-tab="todo">
+              <span>✅</span> Takenlijst
+            </a>
+          </li>
+          <li>
             <a href="#relaxation" class="nav-link" data-tab="relaxation">
-              <span>🧘</span> Pauze & Ontspanning
+              <span>🧘</span> Ontspanning
             </a>
           </li>
         </ul>
@@ -63,6 +69,40 @@
       <!-- Tips Cards Grid (Dynamic JS injection) -->
       <div id="tips-grid" class="tips-grid" aria-live="polite">
         <!-- Tip cards will be dynamically loaded by js/tips.js -->
+      </div>
+    </section>
+
+    <!-- To-Do List Section (User Story 3) -->
+    <section id="todo-section" class="todo-section" style="display: none;">
+      <div class="hero">
+        <h1 class="hero-title">Mijn Takenlijst</h1>
+        <p class="hero-subtitle">
+          Houd je dagelijkse studietaken eenvoudig bij op één plek.
+        </p>
+      </div>
+
+      <div class="todo-box">
+        <form id="todo-form" class="todo-form">
+          <input
+            type="text"
+            id="todo-input"
+            class="todo-input"
+            placeholder="Voeg een nieuwe taak toe..."
+            required
+          >
+          <button type="submit" class="btn btn-primary">Toevoegen</button>
+        </form>
+
+        <div class="todo-toolbar">
+          <div class="todo-filters">
+            <button type="button" class="todo-filter-btn active" data-todo-filter="all">Alle</button>
+            <button type="button" class="todo-filter-btn" data-todo-filter="active">Actief</button>
+            <button type="button" class="todo-filter-btn" data-todo-filter="completed">Voltooid</button>
+          </div>
+          <span id="todo-count" class="todo-count">0 taken over</span>
+        </div>
+
+        <ul id="todo-list" class="todo-list"></ul>
       </div>
     </section>
 
@@ -228,6 +268,7 @@
   <!-- Application Scripts -->
   <script src="js/tips.js"></script>
   <script src="js/relaxation.js"></script>
+  <script src="js/todo.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

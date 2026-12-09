@@ -1,12 +1,15 @@
 /**
  * Application Entry & Navigation Controller
- * Manages tab switching between Studietips and Relaxation sections.
+ * Manages tab switching between application sections.
  */
 
 document.addEventListener("DOMContentLoaded", () => {
   const navLinks = document.querySelectorAll(".nav-link");
-  const tipsSection = document.getElementById("tips-section");
-  const relaxationSection = document.getElementById("relaxation-section");
+  const sections = {
+    tips: document.getElementById("tips-section"),
+    todo: document.getElementById("todo-section"),
+    relaxation: document.getElementById("relaxation-section")
+  };
 
   navLinks.forEach((link) => {
     link.addEventListener("click", (event) => {
@@ -18,14 +21,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const targetTab = link.getAttribute("data-tab");
 
-      // Switch active section visibility
-      if (targetTab === "tips") {
-        tipsSection.style.display = "block";
-        relaxationSection.style.display = "none";
-      } else if (targetTab === "relaxation") {
-        tipsSection.style.display = "none";
-        relaxationSection.style.display = "block";
-      }
+      // Show selected section and hide others
+      Object.entries(sections).forEach(([key, section]) => {
+        if (section) {
+          section.style.display = key === targetTab ? "block" : "none";
+        }
+      });
     });
   });
 });
