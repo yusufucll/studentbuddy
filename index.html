@@ -33,6 +33,11 @@
             </a>
           </li>
           <li>
+            <a href="#pomodoro" class="nav-link" data-tab="pomodoro">
+              <span>⏱️</span> Timer
+            </a>
+          </li>
+          <li>
             <a href="#relaxation" class="nav-link" data-tab="relaxation">
               <span>🧘</span> Ontspanning
             </a>
@@ -103,6 +108,32 @@
         </div>
 
         <ul id="todo-list" class="todo-list"></ul>
+      </div>
+    </section>
+
+    <!-- Pomodoro Timer Section (User Story 4) -->
+    <section id="pomodoro-section" class="pomodoro-section" style="display: none;">
+      <div class="hero">
+        <h1 class="hero-title">Pomodoro Studeertimer</h1>
+        <p class="hero-subtitle">
+          Werk 25 minuten gefocust en neem daarna 5 minuten pauze.
+        </p>
+      </div>
+
+      <div class="todo-box" style="text-align: center;">
+        <div class="todo-filters" style="justify-content: center; margin-bottom: 1rem;">
+          <button type="button" class="todo-filter-btn active" data-pomo-mode="focus" data-minutes="25">Focus (25 min)</button>
+          <button type="button" class="todo-filter-btn" data-pomo-mode="break" data-minutes="5">Pauze (5 min)</button>
+        </div>
+
+        <div id="pomodoro-display" style="font-size: 3rem; font-weight: 700; margin: 1rem 0;">25:00</div>
+        <p id="pomodoro-status" class="todo-count" style="margin-bottom: 1rem;">Klaar om te starten.</p>
+
+        <div class="exercise-controls">
+          <button type="button" class="btn btn-primary" id="btn-pomo-start">Start</button>
+          <button type="button" class="btn btn-warning" id="btn-pomo-pause" style="display: none;">Pauzeer</button>
+          <button type="button" class="btn btn-outline" id="btn-pomo-reset">Reset</button>
+        </div>
       </div>
     </section>
 
@@ -269,6 +300,7 @@
   <script src="js/tips.js"></script>
   <script src="js/relaxation.js"></script>
   <script src="js/todo.js"></script>
+  <script src="js/pomodoro.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

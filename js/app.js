@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const sections = {
     tips: document.getElementById("tips-section"),
     todo: document.getElementById("todo-section"),
+    pomodoro: document.getElementById("pomodoro-section"),
     relaxation: document.getElementById("relaxation-section")
   };
 
