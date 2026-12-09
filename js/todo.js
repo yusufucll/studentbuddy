@@ -98,7 +98,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const deleteBtn = document.createElement("button");
       deleteBtn.type = "button";
       deleteBtn.className = "todo-delete-btn";
-      deleteBtn.textContent = "Verwijder";
+      deleteBtn.textContent = "🗑️";
+      deleteBtn.title = "Verwijder taak";
+      deleteBtn.setAttribute("aria-label", "Verwijder taak");
       deleteBtn.addEventListener("click", () => deleteTask(task.id));
 
       li.appendChild(left);
