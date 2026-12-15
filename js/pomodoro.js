@@ -59,6 +59,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // Starts the countdown
   function startTimer() {
     if (timerId) return;
+    if (secondsLeft <= 0) {
+      secondsLeft = currentMode === "focus" ? 25 * 60 : 5 * 60;
+      updateDisplay();
+    }
 
     btnStart.style.display = "none";
     btnPause.style.display = "inline-flex";
