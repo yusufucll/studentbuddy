@@ -236,6 +236,13 @@ document.addEventListener("DOMContentLoaded", () => {
   function startTimer() {
     if (isRunning) return;
 
+    // Reset if restarting after completion
+    if (currentMode === "breathing" && cycleCount > maxCycles) {
+      resetBreathingState();
+    } else if (currentMode === "eyes" && secondsRemaining <= 0) {
+      resetEyesState();
+    }
+
     isRunning = true;
     btnStart.style.display = "none";
     btnPause.style.display = "inline-flex";

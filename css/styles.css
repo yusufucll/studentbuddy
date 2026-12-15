@@ -37,7 +37,7 @@
   --color-bg: #0f172a;
   --color-surface: #1e293b;
   --color-text-main: #f1f5f9;
-  --color-text-muted: #94a3b8;
+  --color-text-muted: #cbd5e1;
   --color-border: #334155;
 }
 
@@ -46,15 +46,42 @@
   border-color: var(--color-primary);
 }
 
+[data-theme="dark"] .tip-description,
 [data-theme="dark"] .activity-description,
 [data-theme="dark"] .stretch-step-text {
-  color: var(--color-text-muted);
+  color: #e2e8f0;
 }
 
 [data-theme="dark"] .stretch-step,
 [data-theme="dark"] .todo-input {
   background-color: var(--color-bg);
   color: var(--color-text-main);
+}
+
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .filter-btn.active,
+[data-theme="dark"] .todo-filter-btn.active,
+[data-theme="dark"] .stretch-num {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .btn-secondary {
+  background-color: #334155;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+
+[data-theme="dark"] .btn-secondary:hover,
+[data-theme="dark"] .btn-outline:hover,
+[data-theme="dark"] .modal-close-btn:hover {
+  background-color: #475569;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .todo-delete-btn:hover {
+  background-color: #450a0a;
 }
 
 .theme-toggle {
@@ -118,6 +145,9 @@ body {
 
 .nav-links {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
   gap: 0.5rem;
   list-style: none;
 }
@@ -399,6 +429,15 @@ body {
   .nav-container {
     flex-direction: column;
     gap: 0.75rem;
+  }
+
+  .nav-links {
+    gap: 0.35rem;
+  }
+
+  .nav-link {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.85rem;
   }
 
   .tips-grid {

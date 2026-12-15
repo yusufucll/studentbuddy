@@ -263,14 +263,14 @@
 .circle-phase {
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--color-text-main);
+  color: #0f172a;
   margin-bottom: 0.2rem;
 }
 
 .circle-countdown {
   font-size: 1.6rem;
   font-weight: 800;
-  color: var(--color-primary);
+  color: #1e3a8a;
 }
 
 .exercise-instruction {

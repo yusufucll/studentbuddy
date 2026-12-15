@@ -53,6 +53,10 @@
   cursor: pointer;
 }
 
+.todo-text {
+  word-break: break-word;
+}
+
 .todo-text.completed {
   text-decoration: line-through;
   color: var(--color-text-muted);
